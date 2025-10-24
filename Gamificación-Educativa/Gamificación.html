@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamificación Educativa Avanzada</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Poppins', sans-serif; margin:0; padding:0; background:#e3f2fd; color:#333; }
+  h2,h3{ color:#1976d2; margin-top:0; }
+  section{ max-width:1000px; margin:60px auto; padding:30px; background:white; border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.1);}
+  nav{ position:fixed; width:100%; top:0; left:0; background:linear-gradient(90deg,#1565c0,#1976d2,#1e88e5); z-index:1000;}
+  nav ul{ list-style:none; display:flex; justify-content:center; margin:0; padding:0;}
+  nav ul li{ margin:0 15px;}
+  nav ul li a{ color:white; text-decoration:none; padding:15px; display:inline-block; font-weight:600;}
+  nav ul li a:hover{ color:#bbdefb; transform:scale(1.1); transition:0.3s;}
+  .boton{ display:inline-block; background:#1976d2; color:white; padding:12px 25px; border-radius:30px; text-decoration:none; font-weight:bold; margin-top:20px;}
+  .boton:hover{ background:#0d47a1; transform:scale(1.05); transition:0.3s;}
+  .centrado{text-align:center; margin-top:30px;}
+  .imagen{text-align:center; margin:25px 0;}
+  .imagen img{max-width:90%; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.25);}
+  .card{ width:100px; height:100px; margin:10px; background:#e1f5fe; display:flex; align-items:center; justify-content:center; font-weight:bold; cursor:pointer; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.2);}
+  #memory{ display:flex; flex-wrap:wrap; max-width:450px; }
+  #dragContainer{ display:flex; flex-wrap:wrap; margin-top:15px; }
+  .draggable{ padding:10px 15px; margin:5px; background:#bbdefb; border-radius:8px; cursor:grab;}
+  .dropzone{ width:150px; height:40px; margin:5px; background:#e3f2fd; border:2px dashed #1976d2; display:flex; align-items:center; justify-content:center; border-radius:5px;}
+  #puntos{ font-size:1.2em; font-weight:bold; color:#0d47a1; margin-top:15px;}
+  .insignia{ width:50px; margin:10px; }
+</style>
+</head>
+<body>
+
+<!-- MENÚ -->
+<nav>
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#quees">¿Qué es?</a></li>
+    <li><a href="#objetivo">Objetivo</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#programa">Programa</a></li>
+    <li><a href="#juegos">Juegos</a></li>
+  </ul>
+</nav>
+
+<header id="inicio" style="text-align:center; padding:120px 20px 60px; background:linear-gradient(90deg,#1976d2,#2196f3); color:white;">
+  <h1>Gamificación Educativa Avanzada</h1>
+  <p>Aprender jugando nunca fue tan divertido</p>
+  <p id="puntos">Puntos: 0</p>
+</header>
+
+<!-- CONTENIDO ORIGINAL OMITIDO POR BREVEDAD -->
+<section id="juegos">
+<h2>Juegos Didácticos Avanzados</h2>
+
+<!-- QUIZ -->
+<h3>1. Quiz Interactivo</h3>
+<p>Responde correctamente para ganar puntos.</p>
+<div id="quiz">
+  <p>¿Cuál es el objetivo principal de la gamificación educativa?</p>
+  <button onclick="quizAnswer(this,true)">Mejorar el aprendizaje activo</button>
+  <button onclick="quizAnswer(this,false)">Solo jugar sin aprender</button>
+  <button onclick="quizAnswer(this,false)">Evaluar al profesor</button>
+  <p id="quizResult"></p>
+</div>
+
+<!-- MEMORIA -->
+<h3>2. Juego de Memoria</h3>
+<p>Haz clic en las tarjetas para emparejar conceptos.</p>
+<div id="memory">
+  <div class="card" onclick="flipCard(this)">Recompensas</div>
+  <div class="card" onclick="flipCard(this)">Puntos</div>
+  <div class="card" onclick="flipCard(this)">Puntos</div>
+  <div class="card" onclick="flipCard(this)">Recompensas</div>
+</div>
+
+<!-- VERDADERO/FALSO -->
+<h3>3. Verdadero/Falso</h3>
+<p>La gamificación solo sirve para jugar y no para aprender. ¿Verdadero o Falso?</p>
+<button onclick="vfAnswer(this,false)">Falso</button>
+<button onclick="vfAnswer(this,true)">Verdadero</button>
+<p id="vfResult"></p>
+
+<!-- DRAG & DROP -->
+<h3>4. Ordenar Pasos</h3>
+<p>Arrastra los pasos de la gamificación en el orden correcto:</p>
+<div id="dragContainer">
+  <div class="draggable" draggable="true">Definir objetivos</div>
+  <div class="draggable" draggable="true">Asignar puntos</div>
+  <div class="draggable" draggable="true">Retroalimentación</div>
+</div>
+<div style="display:flex; flex-wrap:wrap;">
+  <div class="dropzone" data-step="1"></div>
+  <div class="dropzone" data-step="2"></div>
+  <div class="dropzone" data-step="3"></div>
+</div>
+
+<!-- INSIGNA -->
+<h3>¡Insignas!</h3>
+<p>Al alcanzar ciertos puntos, obtienes medallas:</p>
+<img src="medalla1.png" class="insignia" id="insignia1" style="display:none;">
+<img src="medalla2.png" class="insignia" id="insignia2" style="display:none;">
+<img src="medalla3.png" class="insignia" id="insignia3" style="display:none;">
+
+<div class="centrado">
+  <a href="#inicio" class="boton">Volver al Inicio</a>
+</div>
+</section>
+
+<script>
+let puntos = 0;
+function actualizarPuntos(valor){
+  puntos += valor;
+  document.getElementById('puntos').textContent = 'Puntos: '+puntos;
+  // Mostrar insignas
+  if(puntos>=5) document.getElementById('insignia1').style.display='inline';
+  if(puntos>=10) document.getElementById('insignia2').style.display='inline';
+  if(puntos>=15) document.getElementById('insignia3').style.display='inline';
+}
+
+// QUIZ
+function quizAnswer(btn, correct){
+  const res = document.getElementById('quizResult');
+  if(correct){ res.textContent='¡Correcto! 🎉'; actualizarPuntos(3);}
+  else { res.textContent='Incorrecto. Intenta de nuevo 😅'; }
+}
+
+// VERDADERO/FALSO
+function vfAnswer(btn, correct){
+  const res = document.getElementById('vfResult');
+  if(correct){ res.textContent='¡Correcto! ✅'; actualizarPuntos(2);}
+  else { res.textContent='Incorrecto ❌'; }
+}
+
+// MEMORIA
+let firstCard = null;
+function flipCard(card){
+  if(card.style.backgroundColor==='lightgreen') return;
+  card.style.backgroundColor='lightblue';
+  if(!firstCard){ firstCard=card; }
+  else{
+    if(firstCard.textContent===card.textContent){ 
+      firstCard.style.backgroundColor = card.style.backgroundColor = 'lightgreen'; 
+      actualizarPuntos(2);
+    } else {
+      setTimeout(()=>{ firstCard.style.backgroundColor = card.style.backgroundColor = ''; card.style.backgroundColor=''; firstCard=null;},700);
+      return;
+    }
+    firstCard=null;
+  }
+}
+
+// DRAG & DROP
+const draggables = document.querySelectorAll('.draggable');
+const dropzones = document.querySelectorAll('.dropzone');
+
+draggables.forEach(drag => {
+  drag.addEventListener('dragstart', e => { e.dataTransfer.setData('text', drag.textContent); });
+});
+
+dropzones.forEach(drop => {
+  drop.addEventListener('dragover', e => e.preventDefault());
+  drop.addEventListener('drop', e=>{
+    const data = e.dataTransfer.getData('text');
+    drop.textContent = data;
+    drop.style.backgroundColor = '#a5d6a7';
+    actualizarPuntos(1);
+  });
+});
+</script>
+</body>
+</html>
